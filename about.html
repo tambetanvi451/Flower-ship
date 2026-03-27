@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Flowers</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ── */
+    :root {
+      --navy:       #000080;
+      --navy-glass: rgba(0, 0, 128, 0.55);
+      --gold:       #FFD700;
+      --gold-dim:   rgba(255, 215, 0, 0.35);
+      --white:      #ffffff;
+      --light:      #e8e8e8;
+      --orange:     #ff9900;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Body / Background (identical to home) ── */
+    body {
+      font-family: 'Lato', sans-serif;
+      background-image: url("https://png.pngtree.com/background/20230519/original/pngtree-red-flower-hd-wallpaper-picture-image_2650006.jpg");
+      background-size: 110% 110%;
+      background-repeat: no-repeat;
+      background-position: center;
+      min-height: 100vh;
+      color: var(--white);
+      overflow-x: hidden;
+      animation: animateBackground 25s infinite alternate ease-in-out;
+    }
+
+    @keyframes animateBackground {
+      0%   { background-size: 110% 110%; background-position: center top; }
+      50%  { background-size: 120% 120%; background-position: center center; }
+      100% { background-size: 110% 110%; background-position: center bottom; }
+    }
+
+    /* ── Navbar (identical to home) ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: bold;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-center a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+
+    .nav-center a::after {
+      content: "";
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-center a:hover,
+    .nav-center a.active { color: var(--gold); }
+
+    .nav-center a:hover::after,
+    .nav-center a.active::after { width: 100%; }
+
+    .nav-right { display: flex; gap: 15px; }
+
+    .nav-right a {
+      font-size: 20px;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-right a:hover i { color: var(--gold); }
+
+    /* ── Dashboard Strip ── */
+    .dashboard {
+      margin-top: 78px;
+      background: rgba(0, 0, 80, 0.78);
+      border-bottom: 1px solid var(--gold-dim);
+      backdrop-filter: blur(8px);
+      padding: 12px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .dash-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--light);
+    }
+
+    .dash-breadcrumb i { color: var(--gold); }
+    .dash-breadcrumb .sep { font-size: 11px; color: #aaa; }
+    .dash-breadcrumb span { color: var(--gold); font-weight: 700; }
+
+    .dash-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dash-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--light);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .dash-stat:hover {
+      background: rgba(255,215,0,0.1);
+      border-color: var(--gold);
+    }
+
+    .dash-stat i { color: var(--gold); font-size: 15px; }
+    .dash-stat strong { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 40px 20px 20px;
+      animation: fadeIn 1s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--orange);
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .hero h2 {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+      margin-bottom: 20px;
+    }
+
+    .hero pre {
+      text-align: center;
+      font-size: 17px;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      background: var(--navy-glass);
+      padding: 20px 25px;
+      border-radius: 12px;
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      white-space: pre-wrap;
+      border: 1px solid var(--gold-dim);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── Milestone Bar ── */
+    .milestones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      max-width: 860px;
+      margin: 32px auto 0;
+      padding: 0 20px;
+      animation: slideUp 0.9s ease both;
+      animation-delay: 0.15s;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .milestone-card {
+      background: var(--navy-glass);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 20px 26px;
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+
+    .milestone-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--gold);
+    }
+
+    .milestone-card .label {
+      font-size: 13px;
+      color: var(--light);
+      margin-top: 4px;
+    }
+
+    /* ── Main Content ── */
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 36px 40px 70px;
+      gap: 28px;
+      justify-content: center;
+      animation: slideUp 1s ease both;
+      animation-delay: 0.25s;
+    }
+
+    /* ── Video Card ── */
+    .advertisement {
+      flex: 1;
+      min-width: 320px;
+      max-width: 500px;
+      background: var(--navy-glass);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      color: var(--white);
+      backdrop-filter: blur(6px);
+    }
+
+    .advertisement .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .advertisement .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .advertisement h3 {
+      margin: 18px 0 8px;
+      font-size: 22px;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .advertisement p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--light);
+    }
+
+    /* ── About Text Card ── */
+    .about-text {
+      flex: 1;
+      min-width: 320px;
+      max-width: 500px;
+      padding: 30px 32px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      text-align: left;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      color: #333;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 14px;
+      color: var(--navy);
+    }
+
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      color: #444;
+    }
+
+    .about-text .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+    }
+
+    .about-text .features li {
+      font-size: 14px;
+      padding: 7px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(0,0,128,0.08);
+    }
+
+    .about-text .features li:last-child { border-bottom: none; }
+
+    .about-text .features li i {
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .btn-learn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--navy), #0000cc);
+      color: var(--gold);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 4px 14px rgba(0,0,128,0.4);
+    }
+
+    .btn-learn:hover {
+      background: linear-gradient(135deg, #0000cc, #0000ff);
+      transform: scale(1.05);
+      box-shadow: 0 6px 22px rgba(0,0,128,0.55);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 128, 0.75);
+      color: var(--light);
+      font-size: 13px;
+      border-top: 1px solid var(--gold-dim);
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; }
+      nav { padding: 12px 15px; }
+      .dashboard { padding: 10px 15px; }
+      .container { padding: 20px 15px 50px; }
+      .dash-stats { gap: 8px; }
+    }
+    /* ── Tablet: 768px and below ── */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .nav-center {
+    gap: 12px;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .nav-center a {
+    font-size: 14px;
+  }
+
+  .nav-left {
+    font-size: 18px;
+  }
+
+  .nav-right {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    gap: 12px;
+  }
+
+  /* Dashboard strip */
+  .dashboard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px;
+    margin-top: 110px;
+  }
+
+  .dash-stats {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .dash-stat {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 20px 16px 10px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .hero h2 {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .hero pre {
+    font-size: 14px;
+    padding: 14px 16px;
+    line-height: 1.7;
+  }
+
+  /* Page headers (review/contacts) */
+  .page-header h1 {
+    font-size: 28px;
+  }
+
+  /* Summary / milestone bars */
+  .summary-bar,
+  .milestones {
+    gap: 10px;
+    padding: 14px 16px;
+    margin: 20px 16px 0;
+  }
+
+  .summary-stat .num,
+  .milestone-card .num {
+    font-size: 22px;
+  }
+
+  /* Info cards (contacts page) */
+  .info-cards {
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 16px 0;
+    gap: 12px;
+  }
+
+  .info-card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Social row (contacts) */
+  .social-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  /* Contact form */
+  .contact-section {
+    padding: 20px 16px 50px;
+  }
+
+  form {
+    padding: 24px 18px;
+  }
+
+  /* About / container layout */
+  .container {
+    flex-direction: column;
+    padding: 20px 16px 50px;
+    gap: 20px;
+  }
+
+  .advertisement,
+  .about-text {
+    max-width: 100%;
+    min-width: unset;
+    width: 100%;
+  }
+
+  /* Reviews grid */
+  .reviews-container {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 14px;
+    gap: 14px;
+  }
+}
+
+/* ── Mobile: 480px and below ── */
+@media (max-width: 480px) {
+
+  /* Navbar: hide text labels, keep icons only */
+  .nav-center a span,
+  .nav-center a { font-size: 13px; gap: 4px; }
+
+  .nav-left { font-size: 16px; }
+
+  /* Hero */
+  .hero h1 { font-size: 22px; }
+  .hero h2 { font-size: 14px; }
+  .hero pre { font-size: 13px; }
+
+  /* Dashboard stats — wrap into 2 columns */
+  .dash-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Milestone / summary: 2 columns */
+  .milestones,
+  .summary-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Reviews: single column */
+  .reviews-container {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  /* Buttons full width */
+  .btn-learn,
+  .btn-send {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Social buttons stack */
+  .social-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .social-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Form */
+  form {
+    padding: 20px 14px;
+    border-radius: 10px;
+  }
+
+  form h3 { font-size: 20px; }
+
+  footer { font-size: 12px; padding: 16px; }
+}
+
+Where exactly to paste in each file:
+FileFind this linePaste BEFORE ithome.html</style>Paste the code aboveabout.html</style>Paste the code abovecontacts.html</style>Paste the code abovereview.html</style>Paste the code above
+Also add this one line to the <head> of any page that's missing it — it enables mobile scaling:
+html<meta name="viewport" content="width=device-width, initial-scale=1.0">
+All your pages already have it, so you're covered there. ✅
+What this fixes on each page:
+
+All pages — navbar s
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav>
+    <div class="nav-left">
+      <i class="fas fa-spa"></i> Flowers
+    </div>
+    <div class="nav-center">
+      <a href="home.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+      <a href="product.html"><i class="fas fa-leaf"></i> Products</a>
+      <a href="contacts.html"><i class="fas fa-address-book"></i> Contacts</a>
+      <a href="review.html"><i class="fas fa-star"></i> Review</a>
+    </div>
+    <div class="nav-right">
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+    </div>
+  </nav>
+
+  <!-- ── Dashboard Strip ── -->
+  <div class="dashboard">
+    <div class="dash-breadcrumb">
+      <i class="fas fa-spa"></i>
+      <span>Flowers</span>
+      <i class="fas fa-chevron-right sep"></i>
+      <span>About Us</span>
+    </div>
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <i class="fas fa-store"></i>
+        <span>Est. &nbsp;<strong>2015</strong></span>
+      </div>
+      <div class="dash-stat">
+        <i class="fas fa-users"></i>
+        <span>Customers &nbsp;<strong>10,000+</strong></span>
+      </div>
+      <div class="dash-stat">
+        <i class="fas fa-truck"></i>
+        <span>Same-Day &nbsp;<strong>Delivery</strong></span>
+      </div>
+      <div class="dash-stat">
+        <i class="fas fa-leaf"></i>
+        <span>Eco &nbsp;<strong>Packaging</strong></span>
+      </div>
+      <div class="dash-stat">
+        <i class="fas fa-star"></i>
+        <span>Rating &nbsp;<strong>4.8 ★</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <h1>ABOUT US</h1>
+    <h2>OUR STORY, OUR PASSION FOR FLOWERS</h2>
+    <pre>
+We are a team of passionate florists who believe every flower
+carries a feeling. From the freshest roses to the rarest blooms,
+we bring nature's finest right to your doorstep. Born out of a
+love for beauty and fragrance, our shop is more than just a store —
+it's a celebration of life's most meaningful moments. 🌸
+    </pre>
+  </section>
+
+  <!-- ── Milestone Cards ── -->
+  <div class="milestones">
+    <div class="milestone-card">
+      <div class="num">10+</div>
+      <div class="label">Years of Experience</div>
+    </div>
+    <div class="milestone-card">
+      <div class="num">10K+</div>
+      <div class="label">Happy Customers</div>
+    </div>
+    <div class="milestone-card">
+      <div class="num">500+</div>
+      <div class="label">Flower Varieties</div>
+    </div>
+    <div class="milestone-card">
+      <div class="num">50+</div>
+      <div class="label">Cities Delivered</div>
+    </div>
+    <div class="milestone-card">
+      <div class="num">4.8★</div>
+      <div class="label">Average Rating</div>
+    </div>
+  </div>
+
+  <!-- ── Main Content ── -->
+  <div class="container">
+
+    <!-- Left: Video -->
+    <div class="advertisement">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/3B4Ycgr0-DQ?autoplay=0&rel=0&modestbranding=1"
+          title="Beautiful Flowers Collection"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <h3>🌺 Fresh Flowers Special Offer!</h3>
+      <p>Explore our handpicked seasonal collection — stunning bouquets, gift arrangements, and more. Limited-time deals available every week!</p>
+    </div>
+
+    <!-- Right: About Text -->
+    <div class="about-text">
+      <h2>Why Choose Us</h2>
+      <p>
+        At <strong>Flowers</strong>, we don't just sell flowers — we craft moments. Every bouquet is thoughtfully arranged with the freshest blooms, sourced daily to ensure vibrant colour and lasting fragrance.
+      </p>
+      <p>
+        Whether you're celebrating love, expressing gratitude, or simply brightening someone's day, we have the perfect arrangement for every occasion.
+      </p>
+      <ul class="features">
+        <li><i class="fas fa-check-circle"></i> 100% Fresh, Hand-Picked Flowers</li>
+        <li><i class="fas fa-check-circle"></i> Same-Day Delivery Available</li>
+        <li><i class="fas fa-check-circle"></i> Custom Bouquets &amp; Gift Wrapping</li>
+        <li><i class="fas fa-check-circle"></i> Trusted by 10,000+ Happy Customers</li>
+        <li><i class="fas fa-check-circle"></i> Eco-Friendly &amp; Sustainable Packaging</li>
+      </ul>
+      <a href="learn-more.html" class="btn-learn">Learn More &nbsp;<i class="fas fa-arrow-right"></i></a>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    &copy; 2025 <span>Flowers</span> &nbsp;|&nbsp; Crafted with <span>❤</span> and nature's finest blooms
+  </footer>
+
+</body>
+</html>

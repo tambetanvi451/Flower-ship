@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Layout</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url("https://png.pngtree.com/background/20230519/original/pngtree-red-flower-hd-wallpaper-picture-image_2650006.jpg");
+      background-size: 110% 110%; /* start zoomed */
+      background-repeat: no-repeat;
+      background-position: center;
+      min-height: 100vh;
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+
+      /* Animate background zoom and pan */
+      animation: animateBackground 25s infinite alternate ease-in-out;
+    }
+
+    @keyframes animateBackground {
+      0% {
+        background-size: 110% 110%;
+        background-position: center top;
+      }
+      50% {
+        background-size: 120% 120%;
+        background-position: center center;
+      }
+      100% {
+        background-size: 110% 110%;
+        background-position: center bottom;
+      }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #000080;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      color: #FFD700;
+      font-weight: bold;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-center a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-center a:hover {
+      color: #FFD700;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-right a, .nav-right i {
+      font-size: 20px;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+
+    .nav-right a:hover i, .nav-right i:hover {
+      color: #FFD700;
+    }
+
+    h1 {
+      margin-top: 120px;
+      font-size: 36px;
+      color:#ff9900;
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    pre {
+      text-align: center;
+      font-size: 18px;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.6;
+      background: rgba(0, 0, 128, 0.5);
+      padding: 15px;
+      border-radius: 10px;
+      color: #fff;
+    }
+    /* ── Tablet: 768px and below ── */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .nav-center {
+    gap: 12px;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .nav-center a {
+    font-size: 14px;
+  }
+
+  .nav-left {
+    font-size: 18px;
+  }
+
+  .nav-right {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    gap: 12px;
+  }
+
+  /* Dashboard strip */
+  .dashboard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 16px;
+    margin-top: 110px;
+  }
+
+  .dash-stats {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .dash-stat {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 20px 16px 10px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .hero h2 {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .hero pre {
+    font-size: 14px;
+    padding: 14px 16px;
+    line-height: 1.7;
+  }
+
+  /* Page headers (review/contacts) */
+  .page-header h1 {
+    font-size: 28px;
+  }
+
+  /* Summary / milestone bars */
+  .summary-bar,
+  .milestones {
+    gap: 10px;
+    padding: 14px 16px;
+    margin: 20px 16px 0;
+  }
+
+  .summary-stat .num,
+  .milestone-card .num {
+    font-size: 22px;
+  }
+
+  /* Info cards (contacts page) */
+  .info-cards {
+    flex-direction: column;
+    align-items: center;
+    margin: 20px 16px 0;
+    gap: 12px;
+  }
+
+  .info-card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Social row (contacts) */
+  .social-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  /* Contact form */
+  .contact-section {
+    padding: 20px 16px 50px;
+  }
+
+  form {
+    padding: 24px 18px;
+  }
+
+  /* About / container layout */
+  .container {
+    flex-direction: column;
+    padding: 20px 16px 50px;
+    gap: 20px;
+  }
+
+  .advertisement,
+  .about-text {
+    max-width: 100%;
+    min-width: unset;
+    width: 100%;
+  }
+
+  /* Reviews grid */
+  .reviews-container {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 14px;
+    gap: 14px;
+  }
+}
+
+/* ── Mobile: 480px and below ── */
+@media (max-width: 480px) {
+
+  /* Navbar: hide text labels, keep icons only */
+  .nav-center a span,
+  .nav-center a { font-size: 13px; gap: 4px; }
+
+  .nav-left { font-size: 16px; }
+
+  /* Hero */
+  .hero h1 { font-size: 22px; }
+  .hero h2 { font-size: 14px; }
+  .hero pre { font-size: 13px; }
+
+  /* Dashboard stats — wrap into 2 columns */
+  .dash-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Milestone / summary: 2 columns */
+  .milestones,
+  .summary-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Reviews: single column */
+  .reviews-container {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  /* Buttons full width */
+  .btn-learn,
+  .btn-send {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Social buttons stack */
+  .social-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .social-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Form */
+  form {
+    padding: 20px 14px;
+    border-radius: 10px;
+  }
+
+  form h3 { font-size: 20px; }
+
+  footer { font-size: 12px; padding: 16px; }
+}
+
+Where exactly to paste in each file:
+FileFind this linePaste BEFORE ithome.html</style>Paste the code aboveabout.html</style>Paste the code abovecontacts.html</style>Paste the code abovereview.html</style>Paste the code above
+Also add this one line to the <head> of any page that's missing it — it enables mobile scaling:
+html<meta name="viewport" content="width=device-width, initial-scale=1.0">
+All your pages already have it, so you're covered there. ✅
+What this fixes on each page:
+
+All pages — navbar s
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-left">
+      <i class="fas fa-spa"></i> Flowers
+    </div>
+    <div class="nav-center">
+      <a href="home.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="product.html"><i class="fas fa-leaf"></i> Products</a>
+      <a href="contacts.html"><i class="fas fa-address-book"></i> Contacts</a>
+      <a href="review.html"><i class="fas fa-star"></i> Review</a>
+    </div>
+    <div class="nav-right">
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+    </div>
+  </nav>
+
+  <h1>FRESH FLOWERS</h1>
+  <h2>NATURAL AND BEAUTIFUL FLOWERS</h2>
+  <pre>
+Flowers are nature’s most delicate gift, carrying the
+magic of colors, fragrance, and joy. Each bloom tells a
+story — of love, celebration, and hope. In our shop,
+we bring you fresh, handpicked flowers that capture
+the pure beauty of nature. Whether it’s a vibrant bouquet
+to brighten someone’s day or a gentle arrangement to
+express your feelings, our flowers are crafted to spread happiness.
+Step in and let nature’s beauty bloom in your hands. 🌸
+  </pre>
+
+</body>
+</html>
